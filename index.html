@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO FINAL: SIMULADOR DE CRISIS ECONÓMICA Y LOGÍSTICA EN BOLIVIA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-overlay"></div>
+        <div class="header-content">
+            <h1>SIMULADOR INTERACTIVO DE <span class="text-red">CRISIS</span> Y <span class="text-green">RESILIENCIA</span> ECONÓMICA</h1>
+            <p>ANÁLISIS ALGORÍTMICO DEL CONTEXTO ACTUAL DE ABASTECIMIENTO Y TRANSPORTE EN BOLIVIA</p>
+            <div class="tricolor-bar"></div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#introduccion"><i class="fa-solid fa-circle-info"></i> INTRODUCCIÓN</a>
+        <a href="#modulo-alimentos"><i class="fa-solid fa-basket-shopping"></i> SIMULADOR ALIMENTOS</a>
+        <a href="#modulo-transporte"><i class="fa-solid fa-truck-ramp-box"></i> SIMULADOR TRANSPORTE</a>
+        <a href="#casos-control"><i class="fa-solid fa-chart-check"></i> CASOS DE ESTUDIO</a>
+    </nav>
+
+    <main>
+        <section id="introduccion" class="hero-card">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h2>CONTEXTO NACIONAL ACTUAL</h2>
+                    <p>Bolivia atraviesa una coyuntura económica y logística compleja, caracterizada por la alteración en el flujo de distribución interna, la fluctuación de precios de la canasta familiar y desvíos viales debido a factores sociocomunitarios.</p>
+                    <p>Esta plataforma web aplica modelos matemáticos lineales controlados por código para procesar variables del día a día, permitiendo proyectar el impacto real sobre el presupuesto de los hogares bolivianos.</p>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="https://cao.org.bo/wp-content/uploads/2022/05/Abloque.jpg" alt="Mercado y transporte en Bolivia">
+                </div>
+            </div>
+        </section>
+
+        <section id="modulo-alimentos" class="dashboard-card">
+            <div class="card-header border-yellow">
+                <h2><i class="fa-solid fa-wheat-awn text-yellow"></i> ESCENARIO A: MATRIZ DE PRECIOS E INFLACIÓN DE ALIMENTOS</h2>
+                <p>Evalúa de manera analítica la pérdida del poder adquisitivo calculando la variación porcentual acumulada.</p>
+            </div>
+
+            <form id="form-alimentos" class="interactive-form" novalidate>
+                <div class="form-row">
+                    <div class="input-container">
+                        <label for="prod-seleccionado">SELECCIONAR ÍTEM DE LA CANASTA:</label>
+                        <select id="prod-seleccionado">
+                            <option value="Arroz (Cuartilla)">Arroz (Cuartilla)</option>
+                            <option value="Papa (Arroba)">Papa (Arroba)</option>
+                            <option value="Aceite (Litro)">Aceite (Litro)</option>
+                            <option value="Fideo (Paquete)">Fideo (Paquete)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid-inputs">
+                    <div class="input-container">
+                        <label for="precio-base">PRECIO ANTERIOR DE REFERENCIA (Bs):</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <input type="number" id="precio-base" min="0.1" step="0.1" placeholder="Ej. 8">
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label for="precio-nuevo">PRECIO ACTUAL EN EL MERCADO (Bs):</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <input type="number" id="precio-nuevo" min="0.1" step="0.1" placeholder="Ej. 11">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid-inputs">
+                    <div class="input-container">
+                        <label for="volumen-semanal">CANTIDAD ADQUIRIDA POR SEMANA:</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-boxes-stacked"></i>
+                            <input type="number" id="volumen-semanal" min="1" placeholder="Ej. 2">
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label for="tiempo-evaluacion">SEMANAS DE EVALUACIÓN:</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <input type="number" id="tiempo-evaluacion" min="1" placeholder="Ej. 4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-submit" onclick="ejecutarAnalisisPrecios()">PROCESAR DATOS</button>
+                    <button type="button" class="btn btn-reset" onclick="restablecerPanel('form-alimentos', 'display-resultados-alimentos')">RESETEAR</button>
+                </div>
+            </form>
+
+            <div id="display-resultados-alimentos" class="output-panel hidden"></div>
+        </section>
+
+        <section id="modulo-transporte" class="dashboard-card">
+            <div class="card-header border-red">
+                <h2><i class="fa-solid fa-route text-red"></i> ESCENARIO B: SIMULADOR DE COSTOS LOGÍSTICOS POR DESVÍOS</h2>
+                <p>Calcula el impacto monetario directo provocado por las rutas alternas u obstáculos en las carreteras del país.</p>
+            </div>
+
+            <form id="form-transporte" class="interactive-form" novalidate>
+                <div class="form-grid-inputs">
+                    <div class="input-container">
+                        <label for="distancia-base">DISTANCIA EN RUTA NORMAL (Km):</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-road"></i>
+                            <input type="number" id="distancia-base" min="1" placeholder="Ej. 10">
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label for="distancia-con-desvio">DISTANCIA CON DESVÍO APLICADO (Km):</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-road-circle-exclamation"></i>
+                            <input type="number" id="distancia-con-desvio" min="1" placeholder="Ej. 16">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid-inputs">
+                    <div class="input-container">
+                        <label for="costo-operativo-km">COSTO OPERATIVO POR KILÓMETRO (Bs):</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-gas-pump"></i>
+                            <input type="number" id="costo-operativo-km" min="0.1" step="0.1" placeholder="Ej. 2">
+                        </div>
+                    </div>
+                    <div class="input-container">
+                        <label for="frecuencia-viajes">NÚMERO DE VIAJES POR SEMANA:</label>
+                        <div class="input-with-icon">
+                            <i class="fa-solid fa-repeat"></i>
+                            <input type="number" id="frecuencia-viajes" min="1" placeholder="Ej. 5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-submit" onclick="ejecutarAnalisisTransporte()">ANALIZAR IMPACTO LOGÍSTICO</button>
+                    <button type="button" class="btn btn-reset" onclick="restablecerPanel('form-transporte', 'display-resultados-transporte')">RESETEAR</button>
+                </div>
+            </form>
+
+            <div id="display-resultados-transporte" class="output-panel hidden"></div>
+        </section>
+
+        <section id="casos-control" class="dashboard-card">
+            <div class="card-header border-green">
+                <h2><i class="fa-solid fa-flask text-green"></i> MATRIZ DE CONTROL Y CASOS DE ESTUDIO</h2>
+                <p>Verifica el correcto funcionamiento del software ingresando estos parámetros oficiales en los simuladores:</p>
+            </div>
+            
+            <div class="table-container">
+                <h3>CASO DE PRUEBA DE CAMPO 1: CANASTA BÁSICA</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ÍTEM REVISADO</th>
+                            <th>VALOR ANTERIOR</th>
+                            <th>VALOR ACTUAL</th>
+                            <th>FRECUENCIA PERIODICIDAD</th>
+                            <th>COMPORTAMIENTO ESPERADO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-yellow">Arroz (Cuartilla)</td>
+                            <td>8.00 Bs</td>
+                            <td>11.00 Bs</td>
+                            <td>2 unidades por semana (4 semanas)</td>
+                            <td>Alerta de inflación moderada / Incremento total visible en Bs.</td>
+                        </tr>
+                        <tr>
+                            <td class="text-yellow">Papa (Arroba)</td>
+                            <td>7.00 Bs</td>
+                            <td>10.00 Bs</td>
+                            <td>2 unidades por semana (4 semanas)</td>
+                            <td>Cálculo neto de sobreprecio en pantalla.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-container" style="margin-top: 30px;">
+                <h3>CASO DE PRUEBA DE CAMPO 2: CONTINGENCIA VIAL</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>REQUERIMIENTO</th>
+                            <th>DATOS CONFIGURADOS</th>
+                            <th>MÉTRICA MATEMÁTICA ESPERADA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-red">Ruta Normal vs Desvío</td>
+                            <td>10 Km / 16 Km</td>
+                            <td>Gasto ordinario base por trayecto: 20.00 Bs</td>
+                        </tr>
+                        <tr>
+                            <td class="text-red">Tasa por Km / Desplazamientos</td>
+                            <td>2.00 Bs / 5 recorridos semanales</td>
+                            <td>Pérdida por desvío logístico: 60.00 Bs semanales</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>SISTEMA DE SIMULACIÓN DESARROLLADO PARA LA MATERIA DE PROGRAMACIÓN WEB I — © 2026</p>
+        <p class="author-tag">PROYECTO FINAL EXCELENCIA POR: <strong>DYLAN ERICK MIRANDA YUJRA</strong></p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
